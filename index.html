@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Noche de Película</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: 'Arial', sans-serif;
+        text-align: center;
+        color: white;
+        background: url('mi fondo.jpg') no-repeat center center/cover;
+    }
+
+    .overlay {
+        background: rgba(0,0,0,0.6);
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        backdrop-filter: blur(5px);
+    }
+
+    h1 {
+        font-size: 50px;
+        margin: 0;
+    }
+
+    h2 {
+        font-size: 20px;
+        margin: 10px 0;
+    }
+
+    .info {
+        margin: 15px 0;
+        font-size: 18px;
+    }
+
+    .buttons {
+        margin-top: 20px;
+    }
+
+    button {
+        padding: 12px 25px;
+        margin: 10px;
+        border: none;
+        border-radius: 20px;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .yes {
+        background: #4CAF50;
+        color: white;
+    }
+
+    .no {
+        background: #f44336;
+        color: white;
+    }
+
+    button:hover {
+        transform: scale(1.1);
+    }
+
+    #respuesta {
+        margin-top: 20px;
+        font-size: 18px;
+    }
+
+    .music-btn {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        background: black;
+        color: white;
+        padding: 10px;
+        border-radius: 10px;
+    }
+</style>
+
+</head>
+
+<body>
+
+<div class="overlay">
+
+    <h1>Noche De Película</h1>
+
+    <h2>SÁBADO 18 DE ABRIL</h2>
+    <h2>23:00 MÉX</h2>
+
+    <div class="info">
+        Lugar: Rave<br> 
+        NO FALTES
+    </div>
+
+    <p>Confirma tu asistencia</p>
+
+    <div class="buttons">
+        <button class="yes" onclick="confirmar('si')">Sí</button>
+        <button class="no" onclick="confirmar('no')">No</button>
+    </div>
+
+    <div id="respuesta"></div>
+
+</div>
+
+<!-- Música -->
+<audio id="musica" loop>
+    <source src="musica.mp3" type="audio/mp3">
+</audio>
+
+<button class="music-btn" onclick="toggleMusic()">🎵 Música</button>
+
+<script>
+function confirmar(opcion) {
+    let mensaje = document.getElementById("respuesta");
+
+    if(opcion === "si"){
+        mensaje.innerHTML = "🎉 ¡Genial! Te espero";
+    } else {
+        mensaje.innerHTML = "😢 Qué pena, será la próxima";
+    }
+}
+
+let music = document.getElementById("musica");
+
+function toggleMusic(){
+    if(music.paused){
+        music.play();
+    } else {
+        music.pause();
+    }
+}
+</script>
+
+</body>
+</html>
